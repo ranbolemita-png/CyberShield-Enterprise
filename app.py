@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, jsonify, request, Response, session, redirect, url_for
 import sqlite3
 import datetime
@@ -58,8 +59,8 @@ def init_db():
 init_db()
 
 def send_telegram_alert(target, risk):
-    TOKEN = "8943827924:AAEibTknm-iIlgZqwGaI2wE_d8xEZpRRsf0"
-    CHAT_ID = "6496119890"
+    TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+    CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
     
     message = f"🚨 *CyberShield Automated Security Alert!*\n\n🌐 Target: `{target}`\n⚠️ Status: *{risk}*\n⏰ Time: `{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`"
     
