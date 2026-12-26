@@ -2,8 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberShield Enterprise Platform - Home</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ለስልክ ስክሪን (768px እና ከዚያ በታች) ማስተካከያ */
+@media (max-width: 768px) {
+  header, nav, .navbar {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+    padding: 15px 10px !important;
+  }
+
+  nav ul, .nav-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px 15px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero {
+    padding: 40px 20px !important;
+  }
+}
+    </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between relative bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('{{ url_for('static', filename='ctc1.jpg') }}');">
     
